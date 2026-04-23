@@ -1,0 +1,55 @@
+﻿@model IEnumerable<MySpendingApp.Models.Expense>
+
+@{
+    ViewData["Title"] = "My Expense Tracker";
+    var totalExpenses = ViewData["TotalExpenses"] as int? ?? 0;
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Welcome to My Expense Tracker</h1>
+    <p class="text-muted">Track your daily expenses and manage your budget.</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex justify-content-center gap-2 mb-3">
+        <a asp-controller="Home" asp-action="Overview" class="btn btn-primary">Overview</a>
+        <a asp-controller="Expenses" asp-action="Create" class="btn btn-dark">Add New Expense</a>
+    </div>
+
+    <div class="text-center mb-3">
+        <strong>Total expenses:</strong> @totalExpenses
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var expense in Model)
+            {
+                <tr style="cursor: pointer;" onclick="window.location.href='@Url.Action("Edit", "Expenses", new { id = expense.Id })'">
+                    <td>@expense.Description</td>
+                    <td>@expense.Amount.ToString("C")</td>
+                    <td>
+                        <a asp-controller="Expenses" asp-action="Edit" asp-route-id="@expense.Id" class="btn btn-sm btn-primary me-1">Edit</a>
+                        <a asp-controller="Expenses" asp-action="Delete" asp-route-id="@expense.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <p class="text-muted">No expenses yet. Create one using the button above.</p>
+        </div>
+    }
+}

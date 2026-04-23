@@ -1,0 +1,69 @@
+@model IEnumerable<MySpendingApp.Models.Expense>
+
+@{
+    ViewData["Title"] = "Expense Overview";
+    var totalExpenses = ViewData["TotalExpenses"] as int? ?? 0;
+    var totalAmount = ViewData["TotalAmount"] as decimal? ?? 0;
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Expense Overview</h1>
+    <p class="text-muted">Detailed view of all your expenses</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Expenses</h5>
+                <h2 class="card-text">@totalExpenses</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Amount</h5>
+                <h2 class="card-text">@totalAmount.ToString("C")</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var expense in Model)
+            {
+                <tr>
+                    <td>@expense.Description</td>
+                    <td>@expense.Amount.ToString("C")</td>
+                    <td>@(expense.Category ?? "N/A")</td>
+                    <td>@(expense.ExpenseDate?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="text-center mt-5">
+        <p class="text-muted">No expenses to display.</p>
+        <a asp-controller="Expenses" asp-action="Create" class="btn btn-primary">Add Your First Expense</a>
+    </div>
+}
